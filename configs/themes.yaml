@@ -1,0 +1,59 @@
+# APEX HOLOGRAPHIC INTELLIGENCE SYSTEM - constructor theme registry.
+# Colours approximate each team's publicly visible livery / brand identity (not official brand assets).
+# They drive UI accents and selection highlights only; text always uses a contrast-corrected variant
+# computed by apex.dashboard.themes (>= 4.5:1 on the panel background). Edit freely or add teams.
+# Keys are Jolpica/Ergast constructor ids. Unknown constructors fall back to `default`.
+
+default:   { primary: "#00E5FF", secondary: "#00A8CC", tertiary: "#FFB547", monogram: "AX" }
+
+# ---- current / recent grid
+mercedes:     { primary: "#00D7B6", secondary: "#C8CCCE", tertiary: "#9AA4AD", monogram: "MER" }
+ferrari:      { primary: "#E8002D", secondary: "#FFEB00", tertiary: "#FFFFFF", monogram: "FER" }
+red_bull:     { primary: "#3671C6", secondary: "#CC1E4A", tertiary: "#FFC906", monogram: "RBR" }
+mclaren:      { primary: "#FF8000", secondary: "#FFFFFF", tertiary: "#47C7FC", monogram: "MCL" }
+aston_martin: { primary: "#229971", secondary: "#CEDC00", tertiary: "#FFFFFF", monogram: "AMR" }
+alpine:       { primary: "#0093CC", secondary: "#FF87BC", tertiary: "#FFFFFF", monogram: "ALP" }
+williams:     { primary: "#64C4FF", secondary: "#1E5BC6", tertiary: "#FFFFFF", monogram: "WIL" }
+haas:         { primary: "#B6BABD", secondary: "#E6002B", tertiary: "#FFFFFF", monogram: "HAA" }
+rb:           { primary: "#6692FF", secondary: "#E30118", tertiary: "#FFFFFF", monogram: "RB" }
+sauber:       { primary: "#52E252", secondary: "#FFFFFF", tertiary: "#9B9B9B", monogram: "SAU" }
+audi:         { primary: "#C9CDD1", secondary: "#E10600", tertiary: "#FFFFFF", monogram: "AUD" }
+cadillac:     { primary: "#C7B37C", secondary: "#B8B8B8", tertiary: "#FFFFFF", monogram: "CAD" }
+
+# ---- recent names / predecessors
+alfa:         { primary: "#C92D4B", secondary: "#FFFFFF", tertiary: "#900000", monogram: "ALF" }
+alphatauri:   { primary: "#5E8FAA", secondary: "#FFFFFF", tertiary: "#2B4562", monogram: "AT" }
+toro_rosso:   { primary: "#469BFF", secondary: "#CC1E4A", tertiary: "#FFFFFF", monogram: "STR" }
+racing_point: { primary: "#F596C8", secondary: "#FFFFFF", tertiary: "#1A9FDB", monogram: "RP" }
+force_india:  { primary: "#F596C8", secondary: "#FF8000", tertiary: "#FFFFFF", monogram: "FI" }
+renault:      { primary: "#FFF500", secondary: "#FFFFFF", tertiary: "#0072CE", monogram: "REN" }
+lotus_f1:     { primary: "#FFB800", secondary: "#FFFFFF", tertiary: "#B08D2E", monogram: "LOT" }
+manor:        { primary: "#E10600", secondary: "#FFFFFF", tertiary: "#1E5BC6", monogram: "MAN" }
+marussia:     { primary: "#E2343B", secondary: "#FFFFFF", tertiary: "#6E0000", monogram: "MRU" }
+caterham:     { primary: "#2BB673", secondary: "#FFD700", tertiary: "#FFFFFF", monogram: "CAT" }
+
+# ---- historical constructors (pre-2014)
+brawn:        { primary: "#C8F560", secondary: "#FFFFFF", tertiary: "#1C1C1C", monogram: "BGP" }
+bmw_sauber:   { primary: "#5AA6E6", secondary: "#FFFFFF", tertiary: "#0066B1", monogram: "BMW" }
+toyota:       { primary: "#FF3B4A", secondary: "#FFFFFF", tertiary: "#E60012", monogram: "TOY" }
+honda:        { primary: "#FFFFFF", secondary: "#E30613", tertiary: "#9B9B9B", monogram: "HON" }
+jaguar:       { primary: "#2E9E6A", secondary: "#FFFFFF", tertiary: "#004225", monogram: "JAG" }
+jordan:       { primary: "#F9D71C", secondary: "#FFFFFF", tertiary: "#2BB673", monogram: "JOR" }
+benetton:     { primary: "#33C3A0", secondary: "#4FA3E0", tertiary: "#FFFFFF", monogram: "BEN" }
+tyrrell:      { primary: "#3A8DDE", secondary: "#FFFFFF", tertiary: "#004BA0", monogram: "TYR" }
+brabham:      { primary: "#4F7FE0", secondary: "#FFFFFF", tertiary: "#003399", monogram: "BRA" }
+team_lotus:   { primary: "#FFD700", secondary: "#2E9E6A", tertiary: "#FFFFFF", monogram: "LOT" }
+lotus:        { primary: "#FFD700", secondary: "#2E9E6A", tertiary: "#FFFFFF", monogram: "LOT" }
+minardi:      { primary: "#FFD700", secondary: "#FFFFFF", tertiary: "#5B5B5B", monogram: "MIN" }
+bar:          { primary: "#FFFFFF", secondary: "#FF3B30", tertiary: "#9B9B9B", monogram: "BAR" }
+arrows:       { primary: "#FF9A3C", secondary: "#FFFFFF", tertiary: "#5B5B5B", monogram: "ARR" }
+ligier:       { primary: "#4A8FE0", secondary: "#FFFFFF", tertiary: "#0055A5", monogram: "LIG" }
+prost:        { primary: "#4A7FE0", secondary: "#FFFFFF", tertiary: "#003DA5", monogram: "PRO" }
+stewart:      { primary: "#FFFFFF", secondary: "#E2343B", tertiary: "#9B9B9B", monogram: "STW" }
+super_aguri:  { primary: "#FF3B30", secondary: "#FFFFFF", tertiary: "#9B9B9B", monogram: "SAF" }
+spyker:       { primary: "#FF7A1A", secondary: "#FFFFFF", tertiary: "#5B5B5B", monogram: "SPY" }
+cooper:       { primary: "#2E9E6A", secondary: "#FFFFFF", tertiary: "#004225", monogram: "COO" }
+vanwall:      { primary: "#2E9E6A", secondary: "#FFFFFF", tertiary: "#004225", monogram: "VAN" }
+maserati:     { primary: "#E2343B", secondary: "#FFFFFF", tertiary: "#1E5BC6", monogram: "MAS" }
+matra:        { primary: "#4A7FE0", secondary: "#FFFFFF", tertiary: "#E2343B", monogram: "MAT" }
+march:        { primary: "#FF7A1A", secondary: "#FFFFFF", tertiary: "#5B5B5B", monogram: "MAR" }

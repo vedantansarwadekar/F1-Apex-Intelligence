@@ -1,0 +1,97 @@
+﻿# F1 Apex Intelligence - default configuration.
+# Override locally with configs/local.yaml (git-ignored) or APEX_* environment variables.
+# Values marked ASSUMPTION are modelling assumptions, not measured facts; they are surfaced in the UI.
+
+app:
+  name: "F1 Apex Intelligence"
+  host: "127.0.0.1"
+  port: 8050
+  debug: false
+
+data:
+  # auto: use real data if a processed real dataset exists, otherwise the synthetic demo dataset
+  # real: only real data;  demo: only the clearly-labelled synthetic dataset
+  mode: "auto"
+  root: "data"
+
+  jolpica:
+    base_url: "https://api.jolpi.ca/ergast/f1"
+    seasons: [2014, 2026]          # inclusive range for results / qualifying / schedule
+    pitstop_seasons: [2019, 2026]  # pit-stop data is one request per race -> keep moderate
+    min_interval_s: 1.2            # throttle (published limit: 4 req/s burst, 500 req/h)
+    timeout_s: 30
+
+  # FastF1 needs an F1 account sign-in since the live-timing archive started returning HTTP 401 (2026).
+  # It is optional; OpenF1 below is the default lap/telemetry source.
+  fastf1:
+    seasons: [2023, 2025]
+    session_types: ["R"]
+    telemetry_sessions: []
+
+  openf1:
+    base_url: "https://api.openf1.org/v1"
+    min_interval_s: 2.2            # community tier is limited (~30 req/min); be conservative
+    timeout_s: 60
+    seasons: [2023, 2026]          # lap timing, stints, pit, race control, weather (Race sessions)
+    session_types: ["R"]
+    # Sessions for which telemetry (car data + location) is stored for the Telemetry Lab.
+    # Qualifying: all laps of all drivers. Race: fastest lap + every 5th lap per driver.
+    telemetry_sessions:
+      - { season: 2024, round: 12, session: "Q" }   # British GP qualifying
+      - { season: 2024, round: 8, session: "Q" }    # Monaco GP qualifying
+      - { season: 2024, round: 16, session: "Q" }   # Italian GP qualifying
+      - { season: 2024, round: 12, session: "R" }   # British GP race
+
+  radio:
+    seasons: [2024, 2025]
+    download_audio: true
+    transcription:
+      enabled: true
+      model: "base.en"             # faster-whisper model; "tiny.en" is faster, less accurate
+      compute_type: "int8"
+      cpu_threads: 2
+      max_clips: 800
+
+models:
+  random_seed: 42
+  race_prediction:
+    first_feature_season: 2014     # seasons used to compute rolling features
+    test_seasons: [2022, 2023, 2024, 2025, 2026]
+    optuna_trials: 25
+  lap_time:
+    sequence_window: 5
+    max_epochs: 25
+    batch_size: 256
+  safety_car:
+    horizon_laps: 5
+  radio:
+    gold_set: "data/external/radio_gold_labels.csv"
+    train_transformer: false       # DistilBERT fine-tune (CPU, a few minutes; downloads ~260 MB once)
+  rl:
+    timesteps: 300000
+
+strategy:
+  fuel_effect_s_per_lap: 0.055     # ASSUMPTION: ~0.03 s/kg x ~1.8 kg/lap fuel burn (common approximation)
+  default_pit_loss_s: 22.0         # ASSUMPTION fallback when circuit pit loss cannot be estimated
+  sc_pit_loss_factor: 0.55         # ASSUMPTION: pit loss under Safety Car relative to green flag
+  sc_lap_time_factor: 1.35         # ASSUMPTION: lap time multiplier behind the Safety Car
+  min_stint_laps: 5
+
+simulation:
+  n_sims: 2000
+  seed: 42
+  min_follow_gap_s: 0.4            # ASSUMPTION: minimum gap when a car is held up
+  dirty_air_penalty_s: 0.25        # ASSUMPTION: per-lap penalty when within 1 s of the car ahead
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  chunk_size: 900
+  chunk_overlap: 150
+  top_k: 5
+
+llm:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  model: "qwen2.5:3b"
+  timeout_s: 180
+  temperature: 0.1

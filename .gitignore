@@ -1,0 +1,22 @@
+# environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# data, models and caches (large / licensed content - never commit)
+data/raw/
+data/processed/
+data/models/
+data/rag/
+data/external/documents/wikipedia/
+data/*.sqlite
+data/app_state.json
+logs/
+
+# local configuration / secrets
+configs/local.yaml
+.env
